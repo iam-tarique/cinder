@@ -201,17 +201,6 @@ ShellRoot {
         }
     }
 
-    // Notes docked on the screen edges, on every screen, for the desktop's
-    // reason. A deck is a row like a widget and carries its screen too.
-    Variants {
-        model: Quickshell.screens
-
-        Deck {
-            required property var modelData
-
-            screen: modelData
-        }
-    }
 
 
     // A normal window rather than an island panel, so the island stays

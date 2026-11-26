@@ -49,7 +49,6 @@ Card {
 
     readonly property string title:
         `${AccountService.user}<font color="${Theme.textMuted}">@</font>${MachineService.host}`
-         singleton MachineService     1.0 services/MachineService.qml
          
     readonly property string uptime: StatsService.duration(StatsService.uptime)
 
