@@ -142,6 +142,7 @@ Item {
             trackColor: Theme.indicatorDim
             fillColor: TimerService.tint
         }
+    
 
         // The dot, and a faint ring round it for the room it would fill.
         Rectangle {
@@ -472,6 +473,7 @@ Item {
                             trackColor: Theme.indicatorDim
                             fillColor: TimerService.tint
                         }
+                    }
 
                         
 

@@ -128,7 +128,6 @@ BezelOutline     1.0 components/BezelOutline.qml
 BezelShape       1.0 components/BezelShape.qml
 
 Bar              1.0 bar/Bar.qml
-Deck             1.0 deck/Deck.qml
 DynamicIsland    1.0 bar/widgets/DynamicIsland.qml
 WorkspacesWidget 1.0 bar/widgets/WorkspacesWidget.qml
 TrayWidget       1.0 bar/widgets/TrayWidget.qml

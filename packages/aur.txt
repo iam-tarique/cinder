@@ -29,7 +29,6 @@ mpvpaper                     # plays an animated wallpaper
 
 # ── CAPTURE ─────────────────────────────────────────────────────────────────
 
-wl-screenrec                 # the recorder's GPU encoder, tried before wf-recorder
 
 
 # ── TERMINAL PROGRAMS ───────────────────────────────────────────────────────
