@@ -1,0 +1,21 @@
+# ╭──────────────────────────────────────────────────────────────────────────╮
+# │                                                                          │
+# │   M E T A D A T A                                                        │
+# │   sddm theme metadata                                                    │
+# │                                                                          │
+# │   github.com/iam-tarique/cinder                                          │
+# │                                                                          │
+# ╰──────────────────────────────────────────────────────────────────────────╯
+
+# No ConfigFile: the theme's values are fixed in components/Theme.qml.
+
+[SddmGreeterTheme]
+Name=cinder
+Description=The lock screen, before there is a desk behind it
+Author=Andreu Massanet
+License=GPL-3.0
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/iam-tarique/cinder
+QtVersion=6
+MainScript=Main.qml

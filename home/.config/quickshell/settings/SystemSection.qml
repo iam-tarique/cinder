@@ -1,0 +1,178 @@
+// ╭──────────────────────────────────────────────────────────────────────────╮
+// │                                                                          │
+// │   S Y S T E M   S E C T I O N                                            │
+// │   system · profiles, machine info and reset                              │
+// │                                                                          │
+// │   github.com/iam-tarique/cinder                                  │
+// │                                                                          │
+// ╰──────────────────────────────────────────────────────────────────────────╯
+
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+
+import "../theme"
+import "../services"
+import "../components"
+
+// Three parts: the profiles, with Reset under them (it resets only the active
+// profile); updates and the files changed since the install; and this
+// machine: language, hardware and the colophon.
+SettingsSection {
+    id: root
+
+    property string tab: "profiles"
+
+    function spell(seconds: int): string {
+        const days = Math.floor(seconds / 86400)
+        const hours = Math.floor((seconds % 86400) / 3600)
+        const minutes = Math.floor((seconds % 3600) / 60)
+        if (days > 0)
+            return `${days}d ${hours}h`
+        if (hours > 0)
+            return `${hours}h ${minutes}m`
+        return `${minutes}m`
+    }
+
+    // ── PROFILES ────────────────────────────────────────────────────────────
+
+    ColumnLayout {
+        Layout.fillWidth: true
+        visible: root.tab === "profiles"
+        spacing: root.spacing
+
+        ProfilesPart {}
+
+        SettingGroup {
+            title: Tr.t("Reset")
+            note: Tr.t("Only the profile in use. The others are left as they were.")
+            hint: Tr.t("Reset returns every setting in this profile to its default, clears the compositor overrides and reloads Hyprland. Machine settings such as screens, name, picture and language are kept, and there is no undo.")
+
+            SettingRow {
+                label: Tr.t("Where the settings live")
+
+                Text {
+                    text: "~/.local/state/quickshell"
+                    font.family: Theme.fontMono
+                    font.pixelSize: Theme.fontSizeLabel
+                    color: Theme.textMuted
+                }
+            }
+
+            SettingRow {
+                label: Tr.t("Reset this profile")
+                reading: Tr.t("Back to the defaults")
+
+                PillButton {
+                    text: Tr.t("Reset")
+                    icon: "󰜉"
+                    implicitWidth: 92
+                    implicitHeight: 30
+                    onClicked: {
+                        SettingsService.reset()
+                        CompositorService.restoreDefaults()
+                    }
+                }
+            }
+        }
+    }
+
+    // ── THIS MACHINE ────────────────────────────────────────────────────────
+
+    ColumnLayout {
+        Layout.fillWidth: true
+        visible: root.tab === "machine"
+        spacing: root.spacing
+
+        // Strings missing from `Tr.qml` fall back to English.
+        SettingGroup {
+            title: Tr.t("This window")
+            note: Tr.t("The language of this window.")
+            hint: Tr.t("The whole shell is translated, and anything without a translation appears in English. The login screen and the files the shell writes, such as generated themes, are always in English.")
+
+            SettingRow {
+                label: Tr.t("Language")
+
+                SegmentedControl {
+                    options: Tr.languages
+                    current: SettingsService.language
+                    onSelected: id => SettingsService.set("language", id)
+                }
+            }
+        }
+
+        SettingGroup {
+            title: Tr.t("This machine")
+
+            SettingBlock {
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 14
+
+                    Figure {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        label: Tr.t("PROCESSOR")
+                        value: StatsService.cpuModel || "—"
+                        note: `${StatsService.cores.length} ${Tr.t("threads")}`
+                    }
+
+                    Figure {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        label: Tr.t("MEMORY")
+                        value: StatsService.memoryTotal > 0
+                            ? `${(StatsService.memoryTotal / 1024 / 1024 / 1024).toFixed(1)} GiB`
+                            : "—"
+                        note: `${Math.round(StatsService.memoryFraction * 100)}${Tr.t("% in use")}`
+                    }
+
+                    Figure {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        label: Tr.t("UPTIME")
+                        value: StatsService.uptime > 0 ? root.spell(StatsService.uptime) : "—"
+                        note: Tr.t("since boot")
+                    }
+                }
+            }
+        }
+
+        // Colophon: the palette board over the name in the signature face.
+        Item {
+            Layout.fillWidth: true
+            Layout.topMargin: 12
+            Layout.bottomMargin: 8
+            implicitHeight: colophon.implicitHeight
+
+            Column {
+                id: colophon
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 2
+
+                PaletteBoard {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    size: 76
+                }
+
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    topPadding: 6
+                    text: "cinder"
+                    font.family: Theme.fontSignature
+                    font.pixelSize: 30
+                    color: Theme.text
+                }
+
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: Tr.t("A Hyprland shell, and the desk around it")
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeLabel
+                    color: Theme.textMuted
+                }
+            }
+        }
+    }
+}
