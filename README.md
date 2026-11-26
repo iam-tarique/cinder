@@ -1,8 +1,8 @@
 # cinder
 
-My personal Arch Linux desktop setup built with Hyprland (Lua) and Quickshell.
+A lightweight Arch Linux desktop setup built with Hyprland (Lua) and Quickshell.
 
-Kept lightweight and focused on the core shell—no desktop widgets, virtual pets, AI modules, or custom boot animations.
+Focused on the core shell—no desktop widgets, virtual pets, AI modules, or custom boot animations.
 
 ## What's included
 
@@ -15,7 +15,7 @@ Kept lightweight and focused on the core shell—no desktop widgets, virtual pet
 
 ## Install
 
-Made for Arch Linux. If you want to try it without touching your main install, test it in a VM first.
+Built for Arch Linux. Test in a VM first if you don't want to modify your main system.
 
 ```bash
 git clone https://github.com/iam-tarique/cinder.git
@@ -55,3 +55,7 @@ cinder note add "Check dotfiles" --tint green
 cinder capture screen
 cinder help
 ```
+
+## Attribution
+
+Cinder is adapted from an existing open-source Hyprland and Quickshell configuration rather than built from scratch. Credit for the original foundation belongs to its author—this version strips out the extra modules to keep the desktop lighter and easier to maintain.
